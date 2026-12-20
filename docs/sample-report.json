@@ -1,0 +1,1210 @@
+{
+  "generated_at": "2026-12-20T12:05:43.522135+00:00",
+  "stats": {
+    "total_events": 26,
+    "sessions": 5,
+    "canary_hits": 2,
+    "critical_events": 2,
+    "intents": [
+      {
+        "intent": "reconnaissance",
+        "count": 9
+      },
+      {
+        "intent": "credential_attack",
+        "count": 6
+      },
+      {
+        "intent": "benign",
+        "count": 5
+      },
+      {
+        "intent": "exploitation",
+        "count": 3
+      },
+      {
+        "intent": "data_exfiltration",
+        "count": 3
+      }
+    ],
+    "top_paths": [
+      {
+        "path": "/admin/login",
+        "count": 6
+      },
+      {
+        "path": "/.env",
+        "count": 2
+      },
+      {
+        "path": "/wp-admin",
+        "count": 1
+      },
+      {
+        "path": "/server-status",
+        "count": 1
+      },
+      {
+        "path": "/robots.txt",
+        "count": 1
+      },
+      {
+        "path": "/products",
+        "count": 1
+      },
+      {
+        "path": "/phpmyadmin",
+        "count": 1
+      },
+      {
+        "path": "/files/download",
+        "count": 1
+      }
+    ],
+    "canary_tokens": [
+      {
+        "id": "aws-access-key",
+        "name": "Fake cloud access key",
+        "location": "/.env",
+        "description": "Planted in the decoy environment file"
+      },
+      {
+        "id": "db-backup-token",
+        "name": "Fake database backup token",
+        "location": "/backup.sql",
+        "description": "Planted in the decoy database dump"
+      },
+      {
+        "id": "internal-api-key",
+        "name": "Fake internal API key",
+        "location": "/api/internal/config",
+        "description": "Planted in the decoy internal configuration"
+      },
+      {
+        "id": "payroll-document",
+        "name": "Fake payroll document",
+        "location": "/files/payroll-2026.xlsx",
+        "description": "Planted document canary"
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "fingerprint": "605e571c5943fef25a5a",
+      "source_ip": "198.51.100.201",
+      "user_agent": "curl/8.5.0",
+      "event_count": 5,
+      "unique_paths": 5,
+      "login_attempts": 0,
+      "canary_hits": 2,
+      "max_risk": 99,
+      "avg_confidence": 0.8245,
+      "first_seen": "2026-12-20T12:05:43.226099+00:00",
+      "last_seen": "2026-12-20T12:05:43.381108+00:00",
+      "intent": "data_exfiltration",
+      "mitre_id": "T1041",
+      "mitre_name": "Exfiltration Over C2 Channel"
+    },
+    {
+      "fingerprint": "87171b1b6b81f2c9daa5",
+      "source_ip": "192.0.2.140",
+      "user_agent": "sqlmap/1.8",
+      "event_count": 5,
+      "unique_paths": 5,
+      "login_attempts": 0,
+      "canary_hits": 0,
+      "max_risk": 81,
+      "avg_confidence": 0.6485,
+      "first_seen": "2026-12-20T12:05:43.008822+00:00",
+      "last_seen": "2026-12-20T12:05:43.185982+00:00",
+      "intent": "exploitation",
+      "mitre_id": "T1190",
+      "mitre_name": "Exploit Public-Facing Application"
+    },
+    {
+      "fingerprint": "ad1a37ad6f38ca8c5dcc",
+      "source_ip": "203.0.113.77",
+      "user_agent": "Hydra/9.5",
+      "event_count": 6,
+      "unique_paths": 1,
+      "login_attempts": 6,
+      "canary_hits": 0,
+      "max_risk": 69,
+      "avg_confidence": 0.6835,
+      "first_seen": "2026-12-20T12:05:42.767764+00:00",
+      "last_seen": "2026-12-20T12:05:42.968973+00:00",
+      "intent": "credential_attack",
+      "mitre_id": "T1110",
+      "mitre_name": "Brute Force"
+    },
+    {
+      "fingerprint": "aab406f86423ab5216be",
+      "source_ip": "198.51.100.23",
+      "user_agent": "Mozilla/5.0 (compatible; Nuclei - Open-source project)",
+      "event_count": 7,
+      "unique_paths": 7,
+      "login_attempts": 0,
+      "canary_hits": 0,
+      "max_risk": 49,
+      "avg_confidence": 0.8612,
+      "first_seen": "2026-12-20T12:05:42.472102+00:00",
+      "last_seen": "2026-12-20T12:05:42.716413+00:00",
+      "intent": "reconnaissance",
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning"
+    },
+    {
+      "fingerprint": "f50bb270d13fe408844f",
+      "source_ip": "192.0.2.25",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+      "event_count": 3,
+      "unique_paths": 3,
+      "login_attempts": 0,
+      "canary_hits": 0,
+      "max_risk": 6,
+      "avg_confidence": 0.9877,
+      "first_seen": "2026-12-20T12:05:43.432745+00:00",
+      "last_seen": "2026-12-20T12:05:43.517202+00:00",
+      "intent": "benign",
+      "mitre_id": "\u2014",
+      "mitre_name": "No adversary technique inferred"
+    }
+  ],
+  "events": [
+    {
+      "id": 26,
+      "created_at": "2026-12-20T12:05:43.517202+00:00",
+      "source_ip": "192.0.2.25",
+      "fingerprint": "f50bb270d13fe408844f",
+      "method": "GET",
+      "path": "/products",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "benign",
+      "confidence": 0.9816,
+      "risk_score": 6,
+      "mitre_id": "\u2014",
+      "mitre_name": "No adversary technique inferred",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "Behaviour is closest to the model's benign session profile"
+      ],
+      "probabilities": {
+        "benign": 0.9816,
+        "credential_attack": 0.0,
+        "data_exfiltration": 0.0,
+        "exploitation": 0.0,
+        "reconnaissance": 0.0184
+      }
+    },
+    {
+      "id": 25,
+      "created_at": "2026-12-20T12:05:43.469136+00:00",
+      "source_ip": "192.0.2.25",
+      "fingerprint": "f50bb270d13fe408844f",
+      "method": "GET",
+      "path": "/about",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "benign",
+      "confidence": 0.9852,
+      "risk_score": 6,
+      "mitre_id": "\u2014",
+      "mitre_name": "No adversary technique inferred",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "Behaviour is closest to the model's benign session profile"
+      ],
+      "probabilities": {
+        "benign": 0.9852,
+        "credential_attack": 0.0,
+        "data_exfiltration": 0.0,
+        "exploitation": 0.0,
+        "reconnaissance": 0.0148
+      }
+    },
+    {
+      "id": 24,
+      "created_at": "2026-12-20T12:05:43.432745+00:00",
+      "source_ip": "192.0.2.25",
+      "fingerprint": "f50bb270d13fe408844f",
+      "method": "GET",
+      "path": "/",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "benign",
+      "confidence": 0.9964,
+      "risk_score": 6,
+      "mitre_id": "\u2014",
+      "mitre_name": "No adversary technique inferred",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "Behaviour is closest to the model's benign session profile"
+      ],
+      "probabilities": {
+        "benign": 0.9964,
+        "credential_attack": 0.0,
+        "data_exfiltration": 0.0,
+        "exploitation": 0.0,
+        "reconnaissance": 0.0036
+      }
+    },
+    {
+      "id": 23,
+      "created_at": "2026-12-20T12:05:43.381108+00:00",
+      "source_ip": "198.51.100.201",
+      "fingerprint": "605e571c5943fef25a5a",
+      "method": "GET",
+      "path": "/canary/db-backup-token",
+      "user_agent": "curl/8.5.0",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": "db-backup-token",
+      "intent": "data_exfiltration",
+      "confidence": 0.88,
+      "risk_score": 99,
+      "mitre_id": "T1041",
+      "mitre_name": "Exfiltration Over C2 Channel",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "A planted canary token was accessed",
+        "The request targeted a sensitive decoy resource"
+      ],
+      "probabilities": {
+        "benign": 0.0018,
+        "credential_attack": 0.0,
+        "data_exfiltration": 0.3547,
+        "exploitation": 0.0,
+        "reconnaissance": 0.6435
+      }
+    },
+    {
+      "id": 22,
+      "created_at": "2026-12-20T12:05:43.334505+00:00",
+      "source_ip": "198.51.100.201",
+      "fingerprint": "605e571c5943fef25a5a",
+      "method": "GET",
+      "path": "/backup.sql",
+      "user_agent": "curl/8.5.0",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "reconnaissance",
+      "confidence": 0.9871,
+      "risk_score": 50,
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource"
+      ],
+      "probabilities": {
+        "benign": 0.0,
+        "credential_attack": 0.0,
+        "data_exfiltration": 0.0129,
+        "exploitation": 0.0,
+        "reconnaissance": 0.9871
+      }
+    },
+    {
+      "id": 21,
+      "created_at": "2026-12-20T12:05:43.298234+00:00",
+      "source_ip": "198.51.100.201",
+      "fingerprint": "605e571c5943fef25a5a",
+      "method": "GET",
+      "path": "/canary/internal-api-key",
+      "user_agent": "curl/8.5.0",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": "internal-api-key",
+      "intent": "data_exfiltration",
+      "confidence": 0.88,
+      "risk_score": 99,
+      "mitre_id": "T1041",
+      "mitre_name": "Exfiltration Over C2 Channel",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "A planted canary token was accessed",
+        "The request targeted a sensitive decoy resource"
+      ],
+      "probabilities": {
+        "benign": 0.0072,
+        "credential_attack": 0.0045,
+        "data_exfiltration": 0.4014,
+        "exploitation": 0.0036,
+        "reconnaissance": 0.5834
+      }
+    },
+    {
+      "id": 20,
+      "created_at": "2026-12-20T12:05:43.261498+00:00",
+      "source_ip": "198.51.100.201",
+      "fingerprint": "605e571c5943fef25a5a",
+      "method": "GET",
+      "path": "/api/internal/config",
+      "user_agent": "curl/8.5.0",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "reconnaissance",
+      "confidence": 0.77,
+      "risk_score": 45,
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource"
+      ],
+      "probabilities": {
+        "benign": 0.1014,
+        "credential_attack": 0.0369,
+        "data_exfiltration": 0.0639,
+        "exploitation": 0.0278,
+        "reconnaissance": 0.77
+      }
+    },
+    {
+      "id": 19,
+      "created_at": "2026-12-20T12:05:43.226099+00:00",
+      "source_ip": "198.51.100.201",
+      "fingerprint": "605e571c5943fef25a5a",
+      "method": "GET",
+      "path": "/.env",
+      "user_agent": "curl/8.5.0",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "reconnaissance",
+      "confidence": 0.6055,
+      "risk_score": 43,
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource"
+      ],
+      "probabilities": {
+        "benign": 0.1445,
+        "credential_attack": 0.0522,
+        "data_exfiltration": 0.1295,
+        "exploitation": 0.0684,
+        "reconnaissance": 0.6055
+      }
+    },
+    {
+      "id": 18,
+      "created_at": "2026-12-20T12:05:43.185982+00:00",
+      "source_ip": "192.0.2.140",
+      "fingerprint": "87171b1b6b81f2c9daa5",
+      "method": "GET",
+      "path": "/config.php",
+      "user_agent": "sqlmap/1.8",
+      "status_code": 200,
+      "payload_length": 10,
+      "payload_entropy": 2.9219,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "data_exfiltration",
+      "confidence": 0.4269,
+      "risk_score": 78,
+      "mitre_id": "T1041",
+      "mitre_name": "Exfiltration Over C2 Channel",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0468,
+        "credential_attack": 0.0259,
+        "data_exfiltration": 0.4269,
+        "exploitation": 0.2346,
+        "reconnaissance": 0.2658
+      }
+    },
+    {
+      "id": 17,
+      "created_at": "2026-12-20T12:05:43.145454+00:00",
+      "source_ip": "192.0.2.140",
+      "fingerprint": "87171b1b6b81f2c9daa5",
+      "method": "POST",
+      "path": "/api/tools/ping",
+      "user_agent": "sqlmap/1.8",
+      "status_code": 200,
+      "payload_length": 22,
+      "payload_entropy": 3.8797,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "exploitation",
+      "confidence": 0.6945,
+      "risk_score": 80,
+      "mitre_id": "T1190",
+      "mitre_name": "Exploit Public-Facing Application",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": true
+      },
+      "explanation": [
+        "Payload contains a command attack pattern",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0738,
+        "credential_attack": 0.0399,
+        "data_exfiltration": 0.1202,
+        "exploitation": 0.6945,
+        "reconnaissance": 0.0717
+      }
+    },
+    {
+      "id": 16,
+      "created_at": "2026-12-20T12:05:43.098422+00:00",
+      "source_ip": "192.0.2.140",
+      "fingerprint": "87171b1b6b81f2c9daa5",
+      "method": "GET",
+      "path": "/files/download",
+      "user_agent": "sqlmap/1.8",
+      "status_code": 200,
+      "payload_length": 27,
+      "payload_entropy": 3.2879,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "benign",
+      "confidence": 0.8189,
+      "risk_score": 5,
+      "mitre_id": "\u2014",
+      "mitre_name": "No adversary technique inferred",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": true,
+        "command": false
+      },
+      "explanation": [
+        "Payload contains a traversal attack pattern",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.8189,
+        "credential_attack": 0.0084,
+        "data_exfiltration": 0.016,
+        "exploitation": 0.1303,
+        "reconnaissance": 0.0263
+      }
+    },
+    {
+      "id": 15,
+      "created_at": "2026-12-20T12:05:43.055062+00:00",
+      "source_ip": "192.0.2.140",
+      "fingerprint": "87171b1b6b81f2c9daa5",
+      "method": "POST",
+      "path": "/api/search",
+      "user_agent": "sqlmap/1.8",
+      "status_code": 200,
+      "payload_length": 41,
+      "payload_entropy": 4.3083,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "exploitation",
+      "confidence": 0.7408,
+      "risk_score": 81,
+      "mitre_id": "T1190",
+      "mitre_name": "Exploit Public-Facing Application",
+      "flags": {
+        "sql": false,
+        "xss": true,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "Payload contains a xss attack pattern",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.1065,
+        "credential_attack": 0.041,
+        "data_exfiltration": 0.0768,
+        "exploitation": 0.7408,
+        "reconnaissance": 0.0349
+      }
+    },
+    {
+      "id": 14,
+      "created_at": "2026-12-20T12:05:43.008822+00:00",
+      "source_ip": "192.0.2.140",
+      "fingerprint": "87171b1b6b81f2c9daa5",
+      "method": "GET",
+      "path": "/api/v1/users",
+      "user_agent": "sqlmap/1.8",
+      "status_code": 200,
+      "payload_length": 48,
+      "payload_entropy": 4.6114,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "exploitation",
+      "confidence": 0.5615,
+      "risk_score": 77,
+      "mitre_id": "T1190",
+      "mitre_name": "Exploit Public-Facing Application",
+      "flags": {
+        "sql": true,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "Payload contains a sql attack pattern",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0875,
+        "credential_attack": 0.0523,
+        "data_exfiltration": 0.243,
+        "exploitation": 0.5615,
+        "reconnaissance": 0.0558
+      }
+    },
+    {
+      "id": 13,
+      "created_at": "2026-12-20T12:05:42.968973+00:00",
+      "source_ip": "203.0.113.77",
+      "fingerprint": "ad1a37ad6f38ca8c5dcc",
+      "method": "POST",
+      "path": "/admin/login",
+      "user_agent": "Hydra/9.5",
+      "status_code": 200,
+      "payload_length": 32,
+      "payload_entropy": 4.3278,
+      "username": "admin",
+      "password_fingerprint": "4a5afc6a96b43901088e",
+      "password_length": 8,
+      "common_password": true,
+      "canary_id": null,
+      "intent": "credential_attack",
+      "confidence": 0.6822,
+      "risk_score": 68,
+      "mitre_id": "T1110",
+      "mitre_name": "Brute Force",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner",
+        "Session contains repeated login attempts"
+      ],
+      "probabilities": {
+        "benign": 0.0,
+        "credential_attack": 0.6822,
+        "data_exfiltration": 0.0687,
+        "exploitation": 0.2491,
+        "reconnaissance": 0.0
+      }
+    },
+    {
+      "id": 12,
+      "created_at": "2026-12-20T12:05:42.933467+00:00",
+      "source_ip": "203.0.113.77",
+      "fingerprint": "ad1a37ad6f38ca8c5dcc",
+      "method": "POST",
+      "path": "/admin/login",
+      "user_agent": "Hydra/9.5",
+      "status_code": 200,
+      "payload_length": 30,
+      "payload_entropy": 3.9396,
+      "username": "admin",
+      "password_fingerprint": "44c5d6fa485c1d4c6bef",
+      "password_length": 6,
+      "common_password": true,
+      "canary_id": null,
+      "intent": "credential_attack",
+      "confidence": 0.7135,
+      "risk_score": 69,
+      "mitre_id": "T1110",
+      "mitre_name": "Brute Force",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner",
+        "Session contains repeated login attempts"
+      ],
+      "probabilities": {
+        "benign": 0.0,
+        "credential_attack": 0.7135,
+        "data_exfiltration": 0.0777,
+        "exploitation": 0.2088,
+        "reconnaissance": 0.0
+      }
+    },
+    {
+      "id": 11,
+      "created_at": "2026-12-20T12:05:42.897247+00:00",
+      "source_ip": "203.0.113.77",
+      "fingerprint": "ad1a37ad6f38ca8c5dcc",
+      "method": "POST",
+      "path": "/admin/login",
+      "user_agent": "Hydra/9.5",
+      "status_code": 200,
+      "payload_length": 39,
+      "payload_entropy": 3.9134,
+      "username": "administrator",
+      "password_fingerprint": "6f80027242fc4c8baddd",
+      "password_length": 7,
+      "common_password": true,
+      "canary_id": null,
+      "intent": "credential_attack",
+      "confidence": 0.7117,
+      "risk_score": 69,
+      "mitre_id": "T1110",
+      "mitre_name": "Brute Force",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0,
+        "credential_attack": 0.7117,
+        "data_exfiltration": 0.0813,
+        "exploitation": 0.2071,
+        "reconnaissance": 0.0
+      }
+    },
+    {
+      "id": 10,
+      "created_at": "2026-12-20T12:05:42.860389+00:00",
+      "source_ip": "203.0.113.77",
+      "fingerprint": "ad1a37ad6f38ca8c5dcc",
+      "method": "POST",
+      "path": "/admin/login",
+      "user_agent": "Hydra/9.5",
+      "status_code": 200,
+      "payload_length": 30,
+      "payload_entropy": 3.8314,
+      "username": "root",
+      "password_fingerprint": "e6c3e6b23cedd77547dd",
+      "password_length": 7,
+      "common_password": true,
+      "canary_id": null,
+      "intent": "credential_attack",
+      "confidence": 0.6866,
+      "risk_score": 68,
+      "mitre_id": "T1110",
+      "mitre_name": "Brute Force",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0042,
+        "credential_attack": 0.6866,
+        "data_exfiltration": 0.0947,
+        "exploitation": 0.2133,
+        "reconnaissance": 0.0011
+      }
+    },
+    {
+      "id": 9,
+      "created_at": "2026-12-20T12:05:42.814198+00:00",
+      "source_ip": "203.0.113.77",
+      "fingerprint": "ad1a37ad6f38ca8c5dcc",
+      "method": "POST",
+      "path": "/admin/login",
+      "user_agent": "Hydra/9.5",
+      "status_code": 200,
+      "payload_length": 35,
+      "payload_entropy": 3.8973,
+      "username": "admin",
+      "password_fingerprint": "c8b0d8a4a585323c7e2c",
+      "password_length": 11,
+      "common_password": true,
+      "canary_id": null,
+      "intent": "credential_attack",
+      "confidence": 0.6613,
+      "risk_score": 67,
+      "mitre_id": "T1110",
+      "mitre_name": "Brute Force",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0226,
+        "credential_attack": 0.6613,
+        "data_exfiltration": 0.0981,
+        "exploitation": 0.2146,
+        "reconnaissance": 0.0034
+      }
+    },
+    {
+      "id": 8,
+      "created_at": "2026-12-20T12:05:42.767764+00:00",
+      "source_ip": "203.0.113.77",
+      "fingerprint": "ad1a37ad6f38ca8c5dcc",
+      "method": "POST",
+      "path": "/admin/login",
+      "user_agent": "Hydra/9.5",
+      "status_code": 200,
+      "payload_length": 29,
+      "payload_entropy": 3.6504,
+      "username": "admin",
+      "password_fingerprint": "8da193366e1554c08b28",
+      "password_length": 5,
+      "common_password": true,
+      "canary_id": null,
+      "intent": "credential_attack",
+      "confidence": 0.6455,
+      "risk_score": 67,
+      "mitre_id": "T1110",
+      "mitre_name": "Brute Force",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0533,
+        "credential_attack": 0.6455,
+        "data_exfiltration": 0.1118,
+        "exploitation": 0.1784,
+        "reconnaissance": 0.011
+      }
+    },
+    {
+      "id": 7,
+      "created_at": "2026-12-20T12:05:42.716413+00:00",
+      "source_ip": "198.51.100.23",
+      "fingerprint": "aab406f86423ab5216be",
+      "method": "GET",
+      "path": "/.env",
+      "user_agent": "Mozilla/5.0 (compatible; Nuclei - Open-source project)",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "reconnaissance",
+      "confidence": 0.9614,
+      "risk_score": 49,
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0066,
+        "credential_attack": 0.0083,
+        "data_exfiltration": 0.016,
+        "exploitation": 0.0076,
+        "reconnaissance": 0.9614
+      }
+    },
+    {
+      "id": 6,
+      "created_at": "2026-12-20T12:05:42.678607+00:00",
+      "source_ip": "198.51.100.23",
+      "fingerprint": "aab406f86423ab5216be",
+      "method": "GET",
+      "path": "/server-status",
+      "user_agent": "Mozilla/5.0 (compatible; Nuclei - Open-source project)",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "reconnaissance",
+      "confidence": 0.9653,
+      "risk_score": 47,
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0121,
+        "credential_attack": 0.0074,
+        "data_exfiltration": 0.0075,
+        "exploitation": 0.0077,
+        "reconnaissance": 0.9653
+      }
+    },
+    {
+      "id": 5,
+      "created_at": "2026-12-20T12:05:42.641031+00:00",
+      "source_ip": "198.51.100.23",
+      "fingerprint": "aab406f86423ab5216be",
+      "method": "GET",
+      "path": "/.git/config",
+      "user_agent": "Mozilla/5.0 (compatible; Nuclei - Open-source project)",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "reconnaissance",
+      "confidence": 0.8497,
+      "risk_score": 47,
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0592,
+        "credential_attack": 0.0234,
+        "data_exfiltration": 0.0255,
+        "exploitation": 0.0422,
+        "reconnaissance": 0.8497
+      }
+    },
+    {
+      "id": 4,
+      "created_at": "2026-12-20T12:05:42.603907+00:00",
+      "source_ip": "198.51.100.23",
+      "fingerprint": "aab406f86423ab5216be",
+      "method": "GET",
+      "path": "/phpmyadmin",
+      "user_agent": "Mozilla/5.0 (compatible; Nuclei - Open-source project)",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "reconnaissance",
+      "confidence": 0.824,
+      "risk_score": 45,
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.0938,
+        "credential_attack": 0.0341,
+        "data_exfiltration": 0.017,
+        "exploitation": 0.0312,
+        "reconnaissance": 0.824
+      }
+    },
+    {
+      "id": 3,
+      "created_at": "2026-12-20T12:05:42.547087+00:00",
+      "source_ip": "198.51.100.23",
+      "fingerprint": "aab406f86423ab5216be",
+      "method": "GET",
+      "path": "/wp-admin",
+      "user_agent": "Mozilla/5.0 (compatible; Nuclei - Open-source project)",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "reconnaissance",
+      "confidence": 0.7382,
+      "risk_score": 43,
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.1277,
+        "credential_attack": 0.0431,
+        "data_exfiltration": 0.0387,
+        "exploitation": 0.0523,
+        "reconnaissance": 0.7382
+      }
+    },
+    {
+      "id": 2,
+      "created_at": "2026-12-20T12:05:42.507571+00:00",
+      "source_ip": "198.51.100.23",
+      "fingerprint": "aab406f86423ab5216be",
+      "method": "GET",
+      "path": "/admin",
+      "user_agent": "Mozilla/5.0 (compatible; Nuclei - Open-source project)",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "reconnaissance",
+      "confidence": 0.7165,
+      "risk_score": 43,
+      "mitre_id": "T1595",
+      "mitre_name": "Active Scanning",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "The request targeted a sensitive decoy resource",
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.1277,
+        "credential_attack": 0.0466,
+        "data_exfiltration": 0.0584,
+        "exploitation": 0.0508,
+        "reconnaissance": 0.7165
+      }
+    },
+    {
+      "id": 1,
+      "created_at": "2026-12-20T12:05:42.472102+00:00",
+      "source_ip": "198.51.100.23",
+      "fingerprint": "aab406f86423ab5216be",
+      "method": "GET",
+      "path": "/robots.txt",
+      "user_agent": "Mozilla/5.0 (compatible; Nuclei - Open-source project)",
+      "status_code": 200,
+      "payload_length": 0,
+      "payload_entropy": 0.0,
+      "username": null,
+      "password_fingerprint": null,
+      "password_length": null,
+      "common_password": false,
+      "canary_id": null,
+      "intent": "benign",
+      "confidence": 0.9732,
+      "risk_score": 6,
+      "mitre_id": "\u2014",
+      "mitre_name": "No adversary technique inferred",
+      "flags": {
+        "sql": false,
+        "xss": false,
+        "traversal": false,
+        "command": false
+      },
+      "explanation": [
+        "User-Agent resembles a known security scanner"
+      ],
+      "probabilities": {
+        "benign": 0.9732,
+        "credential_attack": 0.006,
+        "data_exfiltration": 0.0,
+        "exploitation": 0.0066,
+        "reconnaissance": 0.0142
+      }
+    }
+  ],
+  "model": {
+    "dataset": "Deterministic synthetic honeypot-session dataset",
+    "samples": 4500,
+    "accuracy": 0.9677,
+    "macro_f1": 0.9675,
+    "feature_importance": {
+      "path_sensitivity": 0.2022,
+      "payload_length_norm": 0.1231,
+      "login_attempt": 0.1075,
+      "payload_entropy": 0.1007,
+      "canary_trigger": 0.0828,
+      "session_login_attempts": 0.0717,
+      "session_sensitive_hits": 0.0677,
+      "unique_paths": 0.0538,
+      "is_post": 0.0421,
+      "common_password": 0.0263,
+      "xss_pattern": 0.0253,
+      "sql_pattern": 0.025,
+      "session_events": 0.0177,
+      "command_pattern": 0.0177,
+      "rapid_requests": 0.0124,
+      "scanner_user_agent": 0.0087,
+      "traversal_pattern": 0.0086,
+      "bot_user_agent": 0.0068
+    },
+    "limitation": "Synthetic-data performance demonstrates the pipeline; it is not a claim of production detection accuracy."
+  }
+}

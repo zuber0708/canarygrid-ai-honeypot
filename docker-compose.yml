@@ -1,0 +1,12 @@
+services:
+  canarygrid:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      CANARYGRID_DB: /data/canarygrid.db
+      # CANARYGRID_ADMIN_TOKEN: change-me-before-public-deployment
+    volumes:
+      - canarygrid-data:/data
+volumes:
+  canarygrid-data:

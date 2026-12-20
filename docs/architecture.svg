@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#0d2b45"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#67e8f9"/></marker>
+    <style>.title{font:700 34px Inter,Arial;fill:#fff}.sub{font:18px Inter,Arial;fill:#9db4cc}.box{fill:#0b1a2c;stroke:#1d4d73;stroke-width:2;rx:18}.head{font:700 22px Inter,Arial;fill:#eaf4ff}.text{font:16px Inter,Arial;fill:#9db4cc}.line{stroke:#67e8f9;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="520" rx="28" fill="url(#bg)"/>
+  <text x="48" y="62" class="title">CanaryGrid Architecture</text>
+  <text x="48" y="94" class="sub">Deception assets capture behaviour; AI classifies intent and explains risk.</text>
+
+  <rect x="48" y="170" width="210" height="150" rx="18" class="box"/>
+  <text x="72" y="212" class="head">Attacker</text>
+  <text x="72" y="246" class="text">Recon · login attacks</text>
+  <text x="72" y="274" class="text">Exploit payloads</text>
+  <text x="72" y="302" class="text">Canary access</text>
+
+  <rect x="330" y="150" width="240" height="190" rx="18" class="box"/>
+  <text x="356" y="192" class="head">Decoy Surface</text>
+  <text x="356" y="226" class="text">Fake admin login</text>
+  <text x="356" y="254" class="text">.env · backup.sql</text>
+  <text x="356" y="282" class="text">Internal API · users</text>
+  <text x="356" y="310" class="text">Planted canary tokens</text>
+
+  <rect x="642" y="150" width="240" height="190" rx="18" class="box"/>
+  <text x="668" y="192" class="head">AI Intent Engine</text>
+  <text x="668" y="226" class="text">18 behavioural features</text>
+  <text x="668" y="254" class="text">Random Forest classifier</text>
+  <text x="668" y="282" class="text">Risk + confidence</text>
+  <text x="668" y="310" class="text">MITRE ATT&amp;CK mapping</text>
+
+  <rect x="954" y="150" width="198" height="190" rx="18" class="box"/>
+  <text x="978" y="192" class="head">SOC View</text>
+  <text x="978" y="226" class="text">Live timeline</text>
+  <text x="978" y="254" class="text">Sessions</text>
+  <text x="978" y="282" class="text">Intent charts</text>
+  <text x="978" y="310" class="text">HTML / JSON reports</text>
+
+  <line x1="258" y1="245" x2="322" y2="245" class="line"/>
+  <line x1="570" y1="245" x2="634" y2="245" class="line"/>
+  <line x1="882" y1="245" x2="946" y2="245" class="line"/>
+
+  <rect x="330" y="392" width="552" height="72" rx="18" fill="#071423" stroke="#1d4d73" stroke-width="2"/>
+  <text x="356" y="424" class="head">Privacy-aware event store</text>
+  <text x="356" y="450" class="text">SQLite · payload indicators only · passwords never stored in plaintext</text>
+  <line x1="762" y1="340" x2="762" y2="384" class="line"/>
+  <rect x="48" y="486" width="1104" height="5" rx="3" fill="url(#accent)"/>
+</svg>

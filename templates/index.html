@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CanaryGrid — AI Deception Honeypot</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">DECEPTION · DETECTION · AI INTENT ANALYSIS</p>
+      <h1>CanaryGrid</h1>
+      <p class="subtitle">Fake assets trap attackers. Machine learning explains what they are trying to do.</p>
+    </div>
+    <div class="actions">
+      <a class="button secondary" href="/api/report.json">JSON report</a>
+      <a class="button" href="/api/report.html">Download report</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article><span>Events captured</span><strong id="totalEvents">0</strong></article>
+      <article><span>Attacker sessions</span><strong id="sessions">0</strong></article>
+      <article><span>Canary hits</span><strong id="canaryHits">0</strong></article>
+      <article class="danger"><span>Critical events</span><strong id="criticalEvents">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Attack simulation lab</h2><p>Generate safe, synthetic attacker behaviour and watch the model classify it.</p></div>
+        <button id="clear" class="ghost">Clear events</button>
+      </div>
+      <div class="sim-grid">
+        <button data-scenario="reconnaissance">Reconnaissance</button>
+        <button data-scenario="credential_attack">Credential attack</button>
+        <button data-scenario="exploitation">Exploitation</button>
+        <button data-scenario="data_exfiltration">Canary exfiltration</button>
+        <button data-scenario="benign">Benign visitor</button>
+      </div>
+      <p id="status" class="status">Dashboard refreshes automatically every 5 seconds.</p>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Intent distribution</h2>
+        <div id="intents" class="bars"></div>
+      </article>
+      <article class="panel">
+        <h2>Planted canaries</h2>
+        <div id="canaries" class="canaries"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Highest-risk sessions</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Source</th><th>Intent</th><th>Risk</th><th>Events</th><th>Logins</th><th>Canaries</th><th>MITRE ATT&amp;CK</th><th>Last seen</th></tr></thead>
+        <tbody id="sessionRows"></tbody>
+      </table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Live event timeline</h2>
+      <div id="events" class="events"></div>
+    </section>
+
+    <section class="panel model">
+      <h2>Model card</h2>
+      <p id="modelSummary">Loading model metrics…</p>
+      <small>Performance is measured on a deterministic synthetic honeypot dataset and demonstrates the ML pipeline, not production accuracy.</small>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
