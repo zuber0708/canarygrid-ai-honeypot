@@ -233,7 +233,7 @@ The test suite verifies model metrics, exploitation classification, password non
 Built by **Zuber**, a final-year CSE student interested in cybersecurity, machine learning and secure software development.
 
 - GitHub: [@zuber0708](https://github.com/zuber0708)
-- LinkedIn: [Mohammad Zuber S M](https://www.linkedin.com/in/mohammadzuber-s-m-0b03a633b/)
+- LinkedIn: [Mohammad Zuber S M](https://www.linkedin.com/in/mohammadzuber-sm/)
 
 ## License
 
